@@ -1,0 +1,9 @@
+#!/bin/bash
+# Run the local service. macOS keeps it, and everything it starts, from reaching the internet.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ ! -x .venv/bin/python || ! -f models/silero.onnx ]]; then echo "Run ./scripts/setup first." >&2; exit 1; fi
+export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 TRANSFORMERS_OFFLINE=1
+.venv/bin/python -m dialogue.models --check
+exec /usr/bin/sandbox-exec -f scripts/local-only.sb .venv/bin/python -m uvicorn dialogue.service:app \
+    --host 127.0.0.1 --port "${DIALOGUE_PORT:-9474}" --ws websockets-sansio --ws-max-size 16384 --no-access-log

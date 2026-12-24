@@ -1,0 +1,17 @@
+{
+  "name": "dialogue-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "npm run build && node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "playwright": "1.65.2",
+    "typescript": "5.8.3",
+    "ws": "8.23.1"
+  }
+}

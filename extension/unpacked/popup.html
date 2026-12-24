@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialogue</title>
+<link rel="stylesheet" href="popup.css"><script type="module" src="popup.js"></script></head>
+<body>
+<header><h1>Dialogue</h1><span>English subtitles</span></header>
+<section class="state" aria-label="Status"><strong id="phase" role="status">Opening…</strong><span id="status"></span></section>
+<p id="note" role="status"></p>
+<label>Spoken language<select id="language"></select></label>
+<label>Show<select id="mode">
+  <option value="english">English</option><option value="both">English and original</option><option value="original">Original only</option>
+</select></label>
+<details><summary>Appearance</summary>
+  <label for="size">Text size <output id="sizeValue"></output></label><input type="range" id="size" min="14" max="52">
+  <label for="position">Height above bottom <output id="positionValue"></output></label><input type="range" id="position" min="2" max="45">
+  <label for="background">Background opacity <output id="backgroundValue"></output></label><input type="range" id="background" min="0" max="100">
+</details>
+<button id="toggle" type="button" disabled>Start subtitles</button>
+</body></html>

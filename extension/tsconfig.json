@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "legacy",
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "types": ["chrome"],
+    "strict": true,
+    "noEmitOnError": true,
+    "rootDir": "src",
+    "outDir": "unpacked",
+    "removeComments": false
+  },
+  "include": ["src/*.ts"]
+}

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Dialogue",
+  "version": "1.0.0",
+  "minimum_chrome_version": "121",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvYsUSSyvtauqg4DU/VMRONKmvW+oPtbWLnd6QbLPO9H5kg+JW/enB9yuGOlGCVZs+vB7INg25bW6dr9oETiLziaHeG9KxBcZPATdjG22Yq6vMhLCx7mCvBzYJ7saKHZtCELgt8AsrScLB/2J6SrV95x96ypVtlJ0V/WmLc25DgQ+oZh1BeDQxb+B51S0to0sHGZfh21oI65GsBpXn6KAqDuUWYWwjzNJPhQoWz5g0GikQUBONFLgFAsCtRDFjeZQTydGA8iSw1WLr9XY95iYI5pCYxSLDdm5MM5QYwlxwX/2dBK5sHPORV09AoSpL0ej4l27fOVkv5xoomzmB9JHFQIDAQAB",
+  "description": "English subtitles for any video, written on your own Mac.",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "English subtitles",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:9474"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

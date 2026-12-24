@@ -1,0 +1,17 @@
+#!/bin/bash
+# Install everything Dialogue needs inside this folder, plus two models in the Hugging Face cache.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ "$(uname -sm)" != "Darwin arm64" ]]; then echo "Dialogue needs a Mac with Apple silicon." >&2; exit 1; fi
+command -v uv >/dev/null || { echo "Install uv first: https://docs.astral.sh/uv/" >&2; exit 1; }
+uv sync --frozen
+voice='1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3'
+mkdir -p models
+if ! echo "$voice  models/silero.onnx" | shasum -a 256 -c --status 2>/dev/null; then
+    curl -fL --retry 2 -o models/silero.tmp \
+        https://raw.githubusercontent.com/snakers4/silero-vad/7e30209a3e901f9842f81b225f3e93d8199902b1/src/silero_vad/data/silero_vad.onnx
+    echo "$voice  models/silero.tmp" | shasum -a 256 -c
+    mv models/silero.tmp models/silero.onnx
+fi
+HF_HUB_DISABLE_TELEMETRY=1 .venv/bin/python -m dialogue.models
+echo "Ready. Run ./scripts/start"
