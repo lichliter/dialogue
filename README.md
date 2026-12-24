@@ -11,7 +11,7 @@ Most video never gets subtitles in another language. Dialogue makes them while y
 ## What it does
 
 - **Hears 14 languages:** Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. It names the language itself, and follows along when speakers switch.
-- **Is on time where it can be.** A line can't be translated before it has been said, so live subtitles are always late. When a page streams an ordinary HLS playlist, Dialogue opens a second, silent copy of the video and plays it 25 seconds ahead of you. Each subtitle is then ready before its line starts.
+- **Is on time where it can be.** A line can't be translated before it has been said, so live subtitles are always late. When a page streams an ordinary HLS playlist, Dialogue opens a second, silent copy of the video and plays it 25 seconds ahead of you. Each subtitle is then ready before its line starts. This needs a recent Chrome, which plays HLS by itself. It was tested with version 159.
 - **Works everywhere else too.** On other pages it listens to the tab, and a subtitle follows one or two seconds after its line ends.
 - **Shows both languages** if you want to learn from it.
 
@@ -32,20 +32,13 @@ Play a video, click the Dialogue icon and press **Start subtitles**. In Finder y
 
 ## How it works
 
-```
- the tab, or a silent copy 25 s ahead
-              │ sound
-              ▼
-   find the phrases      Silero VAD             where someone speaks, and where they pause
-              ▼
-   hear the words        Cohere Transcribe 2    the text, its language, and a time for every word
-              ▼
-   keep sentences whole                         an unfinished one waits for its end
-              ▼
-   write the English     Hy-MT3 1.8B            with the last two lines as context
-              ▼
-   subtitles on the picture
-```
+| Step | Made with | What comes out |
+|---|---|---|
+| Find the phrases | Silero VAD | where someone speaks, and where they pause |
+| Hear the words | Cohere Transcribe 2 | the text, its language, and a time for every word |
+| Keep sentences whole | | an unfinished sentence waits for its end |
+| Write the English | Hy-MT3 1.8B | one line, with the last two as context |
+| Show it | Chrome extension | a subtitle on the picture, when the line is said |
 
 The extension records the tab and sends the sound to a small Python service on the same Mac. Both models run on the Mac's GPU with [MLX](https://github.com/ml-explore/mlx).
 
